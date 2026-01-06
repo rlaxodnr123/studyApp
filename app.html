@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>팀플 어플리케이션 - 같은 과목을 같이 공부하자</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* 로그인 페이지 */
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .login-container h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 대시보드 */
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-header h2 {
+            color: #667eea;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-secondary {
+            padding: 8px 20px;
+            background: #f0f0f0;
+            color: #333;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .teams-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .team-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .team-card h4 {
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+
+        .team-members {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        /* 문서 편집 페이지 */
+        .document-editor {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 40px);
+        }
+
+        .editor-header {
+            padding: 20px 30px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .editor-toolbar {
+            display: flex;
+            gap: 10px;
+            padding: 15px 30px;
+            border-bottom: 2px solid #f0f0f0;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-btn {
+            padding: 8px 15px;
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .toolbar-btn:hover {
+            background: #e9ecef;
+        }
+
+        .toolbar-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .editor-content {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .editor-main {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .editor-sidebar {
+            width: 300px;
+            border-left: 2px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-tabs {
+            display: flex;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .sidebar-tab {
+            flex: 1;
+            padding: 15px;
+            background: #f8f9fa;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .sidebar-tab.active {
+            background: white;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .chat-messages {
+            margin-bottom: 20px;
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .chat-message .sender {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .ai-chat {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+        }
+
+        .ai-message {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .ai-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .ai-input textarea {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .document-content {
+            min-height: 500px;
+        }
+
+        .document-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .document-content table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            min-height: 50px;
+        }
+
+        .document-content table th {
+            background: #667eea;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .create-team-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .create-team-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h3 {
+            color: #764ba2;
+            margin-bottom: 20px;
+        }
+
+        .team-template-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .template-option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .template-option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .template-option.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        @media (max-width: 768px) {
+            .editor-content {
+                flex-direction: column;
+            }
+
+            .editor-sidebar {
+                width: 100%;
+                border-left: none;
+                border-top: 2px solid #f0f0f0;
+                max-height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 로그인 페이지 -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <h1>📚 팀플</h1>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">같은 과목을 같이 공부하자</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>이름</label>
+                    <input type="text" id="userName" required>
+                </div>
+                <div class="form-group">
+                    <label>대학교</label>
+                    <input type="text" id="university" required>
+                </div>
+                <div class="form-group">
+                    <label>학과</label>
+                    <input type="text" id="major" required>
+                </div>
+                <button type="submit" class="btn">시작하기</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 대시보드 페이지 -->
+    <div id="dashboardPage" class="page">
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h2>내 팀</h2>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <span id="userDisplayName">사용자</span>
+                    <button class="btn-secondary" onclick="showLoginPage()">로그아웃</button>
+                </div>
+            </div>
+
+            <div class="teams-section">
+                <div class="section-header">
+                    <h3>내 팀 목록</h3>
+                    <button class="btn" onclick="showCreateTeamModal()" style="width: auto; padding: 10px 20px;">+ 새 팀 만들기</button>
+                </div>
+                <div class="teams-grid" id="teamsGrid">
+                    <!-- 팀 카드들이 여기에 동적으로 추가됨 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 문서 편집 페이지 -->
+    <div id="documentPage" class="page">
+        <div class="document-editor">
+            <div class="editor-header">
+                <h3 id="documentTitle">문서 제목</h3>
+                <div>
+                    <button class="btn-secondary" onclick="showDashboard()">← 대시보드로</button>
+                </div>
+            </div>
+            <div class="editor-toolbar">
+                <button class="toolbar-btn" onclick="insertTable()">📊 표 삽입</button>
+                <button class="toolbar-btn" onclick="insertSubDocument()">📄 하위 문서</button>
+                <button class="toolbar-btn" onclick="toggleSidebar('chat')">💬 채팅</button>
+                <button class="toolbar-btn" onclick="toggleSidebar('ai')">🤖 AI 도우미</button>
+                <button class="toolbar-btn" onclick="toggleSidebar('members')">👥 팀원</button>
+            </div>
+            <div class="editor-content">
+                <div class="editor-main">
+                    <div class="document-content" id="documentContent" contenteditable="true">
+                        <h2>문서를 편집하세요</h2>
+                        <p>여기에 내용을 입력하거나 표를 추가할 수 있습니다.</p>
+                    </div>
+                </div>
+                <div class="editor-sidebar" id="sidebar">
+                    <div class="sidebar-tabs">
+                        <button class="sidebar-tab active" onclick="switchSidebarTab('chat')">💬 채팅</button>
+                        <button class="sidebar-tab" onclick="switchSidebarTab('ai')">🤖 AI</button>
+                        <button class="sidebar-tab" onclick="switchSidebarTab('members')">👥 팀원</button>
+                    </div>
+                    <div class="sidebar-content" id="sidebarContent">
+                        <!-- 채팅 탭 -->
+                        <div id="chatTab" class="sidebar-tab-content">
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="chat-message">
+                                    <div class="sender">시스템</div>
+                                    <div>팀에 오신 것을 환영합니다!</div>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="chatInput" placeholder="메시지를 입력하세요..." onkeypress="handleChatKeyPress(event)">
+                                <button class="btn" onclick="sendChatMessage()" style="width: auto; padding: 10px 15px;">전송</button>
+                            </div>
+                        </div>
+
+                        <!-- AI 탭 -->
+                        <div id="aiTab" class="sidebar-tab-content" style="display: none;">
+                            <div class="ai-chat">
+                                <h4 style="margin-bottom: 15px;">AI 도우미</h4>
+                                <div id="aiMessages">
+                                    <div class="ai-message">
+                                        안녕하세요! 공부에 도움이 필요하시면 언제든지 질문해주세요. 
+                                        예를 들어 "이 문서를 요약해줘" 또는 "시험 문제 만들어줘" 같은 질문을 할 수 있습니다.
+                                    </div>
+                                </div>
+                                <div class="ai-input">
+                                    <textarea id="aiInput" placeholder="AI에게 질문하세요..."></textarea>
+                                    <button class="btn" onclick="askAI()" style="width: auto; padding: 10px 15px;">질문</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 팀원 탭 -->
+                        <div id="membersTab" class="sidebar-tab-content" style="display: none;">
+                            <h4 style="margin-bottom: 15px;">팀원 목록</h4>
+                            <div id="teamMembersList">
+                                <!-- 팀원 목록이 여기에 동적으로 추가됨 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 팀 만들기 모달 -->
+    <div id="createTeamModal" class="create-team-modal">
+        <div class="modal-content">
+            <h3>새 팀 만들기</h3>
+            <form id="createTeamForm">
+                <div class="form-group">
+                    <label>팀 이름</label>
+                    <input type="text" id="teamName" required>
+                </div>
+                <div class="form-group">
+                    <label>목적</label>
+                    <select id="teamPurpose" required>
+                        <option value="study">공부</option>
+                        <option value="hobby">취미생활</option>
+                        <option value="project">프로젝트</option>
+                        <option value="other">기타</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>템플릿 선택</label>
+                    <div class="team-template-options">
+                        <div class="template-option" onclick="selectTemplate('ai')">
+                            <div style="font-size: 2em; margin-bottom: 10px;">🤖</div>
+                            <div>AI 기반 틀</div>
+                        </div>
+                        <div class="template-option" onclick="selectTemplate('blank')">
+                            <div style="font-size: 2em; margin-bottom: 10px;">📄</div>
+                            <div>빈 문서</div>
+                        </div>
+                        <div class="template-option" onclick="selectTemplate('study')">
+                            <div style="font-size: 2em; margin-bottom: 10px;">📚</div>
+                            <div>시험 공부</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedTemplate" value="blank">
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="btn-secondary" onclick="hideCreateTeamModal()" style="flex: 1;">취소</button>
+                    <button type="submit" class="btn" style="flex: 1;">만들기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentTeam = null;
+        let teams = [];
+        let selectedTemplate = 'blank';
+
+        // 로그인 처리
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('userName').value;
+            const university = document.getElementById('university').value;
+            const major = document.getElementById('major').value;
+
+            currentUser = {
+                name: name,
+                university: university,
+                major: major
+            };
+
+            document.getElementById('userDisplayName').textContent = name;
+            document.getElementById('userAvatar').textContent = name.charAt(0).toUpperCase();
+
+            showPage('dashboardPage');
+        });
+
+        // 팀 만들기
+        document.getElementById('createTeamForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const teamName = document.getElementById('teamName').value;
+            const purpose = document.getElementById('teamPurpose').value;
+            const template = document.getElementById('selectedTemplate').value;
+
+            const newTeam = {
+                id: Date.now(),
+                name: teamName,
+                purpose: purpose,
+                template: template,
+                members: [currentUser],
+                documents: []
+            };
+
+            teams.push(newTeam);
+            renderTeams();
+            hideCreateTeamModal();
+            document.getElementById('createTeamForm').reset();
+            selectedTemplate = 'blank';
+        });
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function showLoginPage() {
+            showPage('loginPage');
+            currentUser = null;
+        }
+
+        function showDashboard() {
+            showPage('dashboardPage');
+        }
+
+        function showCreateTeamModal() {
+            document.getElementById('createTeamModal').classList.add('active');
+        }
+
+        function hideCreateTeamModal() {
+            document.getElementById('createTeamModal').classList.remove('active');
+        }
+
+        function selectTemplate(template) {
+            selectedTemplate = template;
+            document.getElementById('selectedTemplate').value = template;
+            document.querySelectorAll('.template-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            event.target.closest('.template-option').classList.add('selected');
+        }
+
+        function renderTeams() {
+            const grid = document.getElementById('teamsGrid');
+            grid.innerHTML = '';
+
+            if (teams.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">아직 팀이 없습니다. 새 팀을 만들어보세요!</p>';
+                return;
+            }
+
+            teams.forEach(team => {
+                const card = document.createElement('div');
+                card.className = 'team-card';
+                card.onclick = () => openDocument(team);
+                card.innerHTML = `
+                    <h4>${team.name}</h4>
+                    <p style="color: #666; font-size: 0.9em;">목적: ${getPurposeText(team.purpose)}</p>
+                    <div class="team-members">멤버: ${team.members.length}명</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function getPurposeText(purpose) {
+            const purposes = {
+                'study': '공부',
+                'hobby': '취미생활',
+                'project': '프로젝트',
+                'other': '기타'
+            };
+            return purposes[purpose] || purpose;
+        }
+
+        function openDocument(team) {
+            currentTeam = team;
+            document.getElementById('documentTitle').textContent = team.name;
+            showPage('documentPage');
+            updateTeamMembers();
+            
+            // 템플릿에 따라 초기 문서 내용 설정
+            if (team.template === 'study' && team.documents.length === 0) {
+                initializeStudyTemplate();
+            }
+        }
+
+        function initializeStudyTemplate() {
+            const content = document.getElementById('documentContent');
+            content.innerHTML = `
+                <h2>시험 공부 문서</h2>
+                <p>이 문서는 시험 공부를 위한 템플릿입니다. 아래 표에 공부 내용을 정리하세요.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>PPT 번호</th>
+                            <th>1-15페이지</th>
+                            <th>16-30페이지</th>
+                            <th>31-45페이지</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PPT 1</td>
+                            <td contenteditable="true"></td>
+                            <td contenteditable="true"></td>
+                            <td contenteditable="true"></td>
+                        </tr>
+                        <tr>
+                            <td>PPT 2</td>
+                            <td contenteditable="true"></td>
+                            <td contenteditable="true"></td>
+                            <td contenteditable="true"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function insertTable() {
+            const content = document.getElementById('documentContent');
+            const table = document.createElement('table');
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        <th>항목</th>
+                        <th>내용</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td contenteditable="true"></td>
+                        <td contenteditable="true"></td>
+                    </tr>
+                    <tr>
+                        <td contenteditable="true"></td>
+                        <td contenteditable="true"></td>
+                    </tr>
+                </tbody>
+            `;
+            content.appendChild(table);
+        }
+
+        function insertSubDocument() {
+            const content = document.getElementById('documentContent');
+            const subDoc = document.createElement('div');
+            subDoc.style.border = '2px solid #667eea';
+            subDoc.style.padding = '20px';
+            subDoc.style.margin = '20px 0';
+            subDoc.style.borderRadius = '8px';
+            subDoc.innerHTML = `
+                <h3 contenteditable="true">하위 문서 제목</h3>
+                <div contenteditable="true" style="min-height: 100px; margin-top: 10px;">
+                    하위 문서 내용을 입력하세요...
+                </div>
+            `;
+            content.appendChild(subDoc);
+        }
+
+        function toggleSidebar(type) {
+            switchSidebarTab(type);
+        }
+
+        function switchSidebarTab(type) {
+            // 탭 버튼 업데이트
+            document.querySelectorAll('.sidebar-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // 탭 내용 표시/숨김
+            document.getElementById('chatTab').style.display = type === 'chat' ? 'block' : 'none';
+            document.getElementById('aiTab').style.display = type === 'ai' ? 'block' : 'none';
+            document.getElementById('membersTab').style.display = type === 'members' ? 'block' : 'none';
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'chat-message';
+            messageDiv.innerHTML = `
+                <div class="sender">${currentUser.name}</div>
+                <div>${message}</div>
+            `;
+            messagesDiv.appendChild(messageDiv);
+            input.value = '';
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function askAI() {
+            const input = document.getElementById('aiInput');
+            const question = input.value.trim();
+            if (!question) return;
+
+            const messagesDiv = document.getElementById('aiMessages');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'ai-message';
+            userMsg.innerHTML = `<strong>나:</strong> ${question}`;
+            messagesDiv.appendChild(userMsg);
+
+            // 간단한 AI 응답 시뮬레이션
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'ai-message';
+                let response = '';
+                if (question.includes('요약')) {
+                    response = '문서의 주요 내용을 요약해드리겠습니다. 현재 문서에는 공부 내용이 정리되어 있습니다.';
+                } else if (question.includes('문제')) {
+                    response = '시험 문제를 만들어드리겠습니다. 문서의 내용을 바탕으로 문제를 생성하겠습니다.';
+                } else {
+                    response = '좋은 질문이네요! 문서의 내용을 바탕으로 답변드리겠습니다. 더 구체적인 질문을 해주시면 더 정확한 답변을 드릴 수 있습니다.';
+                }
+                aiMsg.innerHTML = `<strong>AI:</strong> ${response}`;
+                messagesDiv.appendChild(aiMsg);
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }, 500);
+
+            input.value = '';
+        }
+
+        function updateTeamMembers() {
+            const membersList = document.getElementById('teamMembersList');
+            if (!currentTeam) return;
+
+            membersList.innerHTML = '';
+            currentTeam.members.forEach(member => {
+                const memberDiv = document.createElement('div');
+                memberDiv.style.padding = '10px';
+                memberDiv.style.marginBottom = '10px';
+                memberDiv.style.background = '#f8f9fa';
+                memberDiv.style.borderRadius = '8px';
+                memberDiv.innerHTML = `
+                    <div style="font-weight: bold; color: #667eea;">${member.name}</div>
+                    <div style="font-size: 0.9em; color: #666;">${member.university} ${member.major}</div>
+                `;
+                membersList.appendChild(memberDiv);
+            });
+        }
+
+        // 초기 렌더링
+        renderTeams();
+    </script>
+</body>
+</html>
+
