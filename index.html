@@ -3,363 +3,329 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>팀플 어플리케이션 - 같은 과목을 같이 공부하자</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            text-align: center;
-        }
-
-        h1 {
-            color: #667eea;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            color: #666;
-            font-size: 1.2em;
-            font-weight: 300;
-        }
-
-        .section {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            margin-bottom: 25px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-        }
-
-        .section h2 {
-            color: #764ba2;
-            font-size: 1.8em;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #667eea;
-        }
-
-        .section h3 {
-            color: #667eea;
-            font-size: 1.4em;
-            margin-top: 25px;
-            margin-bottom: 15px;
-        }
-
-        .section p {
-            margin-bottom: 15px;
-            text-align: justify;
-        }
-
-        .section ul {
-            margin-left: 30px;
-            margin-bottom: 15px;
-        }
-
-        .section li {
-            margin-bottom: 10px;
-        }
-
-        .highlight-box {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin: 20px 0;
-        }
-
-        .highlight-box h3 {
-            color: white;
-            margin-top: 0;
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-
-        .feature-card {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 4px solid #667eea;
-        }
-
-        .feature-card h4 {
-            color: #764ba2;
-            margin-bottom: 10px;
-        }
-
-        .timeline {
-            position: relative;
-            padding-left: 30px;
-            margin: 20px 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: #667eea;
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 25px;
-            padding-left: 30px;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -8px;
-            top: 5px;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background: #764ba2;
-            border: 3px solid white;
-            box-shadow: 0 0 0 3px #667eea;
-        }
-
-        .timeline-item h4 {
-            color: #667eea;
-            margin-bottom: 5px;
-        }
-
-        code {
-            background: #f4f4f4;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            color: #e83e8c;
-        }
-
-        .tag {
-            display: inline-block;
-            background: #667eea;
-            color: white;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.9em;
-            margin: 5px 5px 5px 0;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: white;
-            margin-top: 30px;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2em;
-            }
-            
-            .section {
-                padding: 20px;
-            }
-        }
-    </style>
+    <title>팀플 - 같은 과목을 같이 공부하자</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>📚 팀플 어플리케이션</h1>
-            <p class="subtitle">같은 과목을 같이 공부하자</p>
-        </header>
-
-        <div class="section">
-            <h2>📋 프로젝트 개요</h2>
-            <p><strong>APP 명:</strong> 미정</p>
-            <p><strong>한 줄 요약:</strong> 팀플 어플리케이션 – 같은 과목을 같이 공부하자</p>
-        </div>
-
-        <div class="section">
-            <h2>💡 기획 배경</h2>
-            
-            <h3>1. 대화하는 공부법</h3>
-            <p>
-                유대인들의 공부법 하브루타라는 방식이 있음에도 많은 한국인들은 고립되어 공부하는 방법만 고집함. 
-                환경특성상 경쟁에 치여 살다보니 더불어 공부하는 방법을 선택하기란 쉽지 않음. 많은 한국인은 서로에게 
-                질문하며 공부하기 보다, 혼자 독서실 카페 도서관 등 고립된 상태로 자신 혼자 질문 대답, 혹은 AI에게 질문 대답하며 공부하려 함. 
-                물론 그 방법이 잘못된 것은 아니지만, 머리 좋은 유대인들의 공부법을 활용해볼 기회가 있으면 좋을 것 같다는 생각. 
-                고립된 공부라는 고정된 틀을 깨보려는 시도.
-            </p>
-
-            <h3>2. Google Workspace 활용이 적은 대학생</h3>
-            <p>
-                Google Workspace에서 위와 같은 공부법을 활용할 수 있음에도, 많은 대학생들은 workspace 존재 자체를 모르는 경우가 대다수. 
-                대학원생 교수님들 사이에서는 유용하게 사용되고 있고 좋은 평가를 받고 있지만, 학부생이 workspace를 이용하여 공부를 하고 있다는 것은 본 적이 없음. 
-                학생이 이용하기 부담스러운 금액으로 (베이직이 9천원정도) 책정되어 있을뿐더러, 같이하는 공부를 위해서는 같이 공부하는 친구들도 저 금액을 내게 만들어야 하는 불편한 상황. 
-                실질적으로 학부생의 입장에서 workspace를 활용하기란 사실상 불가능에 가까움.
-            </p>
-            <p>
-                따라서, Google Workspace와 기능이 유사하면서도 접근성이 쉬운 어플이 나오면 활용하기 쉬움.
-            </p>
-
-            <h3>3. 실제로 해보니</h3>
-            <p>
-                공부가 정말 잘 되었음. 25-2학기 기말 준비당시, 친한 동기 4명에서, Google Docs 문서를 팠음. 
-                4명이 있는 카톡방에서 맨날 카톡으로 "이거 시험 무조건 나온다~" 하면서 시험에 나올 법한 내용을 적어놓고, 
-                나중에 안 보게 된다는 문제점을 발견함. 그래서 내가 DOCS 파놓고 앞으로 나올 것 같은 내용은 거기에다 정리하자고 제안해서 시작하게 됨. 
-                전공과목마다 (미생물학, 생물정보학, 분자생물학) 문서를 하나씩 파고, 거기에 공부한 내용을 정리함.
-            </p>
-
-            <div class="highlight-box">
-                <h3>📝 사용 형식</h3>
-                <ol>
-                    <li>과목 당 하나의 문서를 팜 (ex. 미생물학 문서)</li>
-                    <li>시험범위 피피티 기준으로 표를 만듦 (ex. 시험범위가 7~11ppt → 7, 8, 9, 10, 11 총 5개의 표를 만듦)</li>
-                    <li>표 안에서 페이지에 따라 칸을 나눔 (15p씩 끊어서 칸을 만듦): 페이지 별로 정리하기 쉽게, 나중에 찾기 쉽게</li>
-                    <li>공부하다가 해당 페이지에 모르는 내용이나, 중요한 내용, 또는 시험 나올 것 같은 내용이 있으면 문서에 정리해둠</li>
-                    <li>공부하면서 계속 업데이트: 정리한 내용을 다시 보면서 공부. 같이 공부하는 친구는 뭐가 중요하다고 생각하는지 볼 수도 있는게 좋았음. 서로 문제를 만들면서 공유하는 것도 좋았음</li>
-                </ol>
+    <!-- 로그인 화면 -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-card">
+                <h1 class="login-title">📚 팀플</h1>
+                <p class="login-subtitle">같은 과목을 같이 공부하자</p>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="name">이름</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="university">대학교</label>
+                        <input type="text" id="university" name="university" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="major">학과</label>
+                        <input type="text" id="major" name="major" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">시작하기</button>
+                </form>
             </div>
-
-            <p>
-                그냥 공부하는 것보다 소통하면서 하니까 훨씬 공부가 잘 되었음. 실제로 대화한 것은 아니고, 만난 것도 아니지만, 
-                팀게임을 하듯이 공부를 하게 되고, 서로 틀린 부분이 있으면 (정리해둔 부분에서) 지적하면서 배우는 것도 있고, 
-                알려주면서 배우는 것도 있었음.
-            </p>
         </div>
-
-        <div class="section">
-            <h2>⚙️ 기능</h2>
-            <p>어플 방향성은 "같이 공부"하며 좋은 점수를 받자라는 취지. 팀으로 공부하는 것이 정보 공유도 빠르고 유용한 정보 교환이 쉬움. 
-            족보같은 것도 그렇고. 꼭 공부가 아니더라도, 간단한 친구들끼리의 회의? (ex. 롤 내전 전술짜기, 여행 계획 짜기 등) 같은 것도 할 수 있게 준비를 함.</p>
-
-            <h3>어플 사용 매뉴얼</h3>
-            
-            <div class="feature-card">
-                <h4>🔐 로그인</h4>
-                <p>대학 학과 등 개인 정보를 받음</p>
-            </div>
-
-            <div class="feature-card">
-                <h4>👥 팀 꾸리기 & 문서 만들기</h4>
-                <p>회원끼리 팀을 꾸리게 만듦. 개인정보 기반 선택 가능하게.</p>
-                <ul>
-                    <li><strong>대학 내:</strong> 친구를 초대하여 본인이 팀 꾸리기 / 만들어진 팀에 합류 – 교양 이름, 교수님 이름 검색 후 합류</li>
-                    <li><strong>대학 외:</strong> 친구를 초대하여 본인이 팀 꾸리기 / 만들어진 팀에 합류 – 자신이 관심있고 배우고 싶은 분야 검색 후 합류</li>
-                </ul>
-            </div>
-
-            <div class="feature-card">
-                <h4>🤖 AI 기반 기본 틀 제공</h4>
-                <p>그룹 개설 시에는 최대한 간단하면서도 목적에 맞는 workspace를 제공해야함. 따라서 선택지를 주고, AI를 통해 기본틀을 제공하거나, 아예 빈 파일에서 시작하거나 하는 틀을 제공함.</p>
-                <p>AI가 앱 안에 위치해야하고, 간단하게 활용 가능해야함. (Univ.ai가 가장 좋은 예시라고 생각함. AI가 피피티 정리하는 기능이 있고, 문제도 뽑아주고, 질문도 받아주는.)</p>
-            </div>
-
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <h4>📄 문서 기능</h4>
-                    <p>Docs나 한글처럼, 표를 쉽게 만들 수 있는 문서파일. 문서 안에서 문서를 여러개 만들 수 있도록 해야함.</p>
-                </div>
-
-                <div class="feature-card">
-                    <h4>💬 채팅 기능</h4>
-                    <p>문서 내에서 실시간으로 소통할 수 있는 채팅 기능</p>
-                </div>
-
-                <div class="feature-card">
-                    <h4>🤖 AI 상시 대기</h4>
-                    <p>언제든지 AI에게 질문하고 도움을 받을 수 있는 기능</p>
-                </div>
-
-                <div class="feature-card">
-                    <h4>🎨 그림판</h4>
-                    <p>문서 내에서 그림을 그리거나 표시할 수 있는 기능</p>
-                </div>
-
-                <div class="feature-card">
-                    <h4>📝 방명록</h4>
-                    <p>팀원들이 메시지를 남길 수 있는 공간</p>
-                </div>
-            </div>
-
-            <p style="margin-top: 20px;">
-                공부가 아니더라도 다양한 기능이 있으면 좋겠음. 취미 생활을 하는 사람도, 예를 들어 롤 내전 전에 회의를 할 때도, 
-                이 어플을 활용해서 할 수 있게끔. 너무 무거운 분위기의 어플이 아니게끔 만들고 싶음.
-            </p>
-        </div>
-
-        <div class="section">
-            <h2>🎯 타겟 사용자</h2>
-            <p>
-                10-20대가 주 타겟. 10-20대는 공부 + 취미생활 목적으로 이 어플을 쉽게 활용할 수 있는 반면, 
-                대학원생 직장인들은 workspace 사용자가 많고 구독을 해놓아서 이 어플이 "공부 목적"으로는 이 어플을 사용하지 않을 확률이 큼. 
-                다만 취미생활을 같이 공부하거나 할 때 쉽게 활용할 수 있도록 제공.
-            </p>
-        </div>
-
-        <div class="section">
-            <h2>✨ 차별 요소</h2>
-            <p>
-                같이 무언가를 할 수 있는 어플이라는 점을 강점으로 내세우고 싶음.
-            </p>
-        </div>
-
-        <div class="section">
-            <h2>📅 향후 계획</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <h4>~1월 15일</h4>
-                    <p>계획 구체화 및 사업계획서 제작 완</p>
-                </div>
-                <div class="timeline-item">
-                    <h4>~1월 31일</h4>
-                    <p>어플 제작에 필요한 지식 습득</p>
-                </div>
-                <div class="timeline-item">
-                    <h4>~2월 15일</h4>
-                    <p>베타어플 제작 시작, 1/2선</p>
-                </div>
-                <div class="timeline-item">
-                    <h4>~2월 28일</h4>
-                    <p>베타어플 제작 완 및 베타테스터를 통한 평가. 디벨롭해서 실제로 시장 적용 가능할지 평가.</p>
-                </div>
-            </div>
-            <p style="margin-top: 20px;">
-                완전한 어플 제작은 꿈꾸지도 않고, 대략적인 틀을 만들어보고 싶음. 2달안에 만든다는 건 허황된 얘기고, 
-                기본적인 틀을 만들어서 나중에라도 꺼내서 디벨롭해서 어플로 낼 수 있게끔 틀은 만들어보고 싶음.
-            </p>
-        </div>
-
-        <footer>
-            <p>팀플 어플리케이션 프로젝트</p>
-            <p style="margin-top: 10px; opacity: 0.8;">같은 과목을 같이 공부하자</p>
-        </footer>
     </div>
+
+    <!-- 홈 화면 (에타 방식) -->
+    <div id="home-screen" class="screen">
+        <div class="home-header">
+            <div class="header-top">
+                <h1 class="app-title">📚 팀플</h1>
+                <div class="header-actions">
+                    <button class="icon-btn-header" id="search-btn" onclick="app.toggleSearch()" title="검색">
+                        🔍
+                    </button>
+                    <button class="icon-btn-header" id="notifications-btn" onclick="app.showNotifications()" title="알림">
+                        🔔
+                        <span class="notification-badge" id="notification-count" style="display: none;">0</span>
+                    </button>
+                </div>
+            </div>
+            <div class="search-bar" id="search-bar" style="display: none;">
+                <input type="text" id="search-input" placeholder="검색어를 입력하세요...">
+                <button onclick="app.performSearch()">검색</button>
+            </div>
+        </div>
+        <div class="home-content">
+            <!-- 광고/대외활동 섹션 -->
+            <div class="section">
+                <h2 class="section-title">🎯 학생들을 위한 정보</h2>
+                <div id="activities-list" class="activities-list"></div>
+            </div>
+            
+            <!-- 내 팀 섹션 -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">👥 내 팀</h2>
+                    <button class="section-toggle" onclick="app.toggleSection('teams')">▼</button>
+                </div>
+                <div id="teams-section" class="section-content">
+                    <div id="teams-container">
+                        <div id="empty-teams" class="empty-state-small">
+                            <p>아직 팀이 없습니다</p>
+                        </div>
+                        <div id="teams-list" class="teams-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 친구 섹션 -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">👫 친구</h2>
+                    <button class="section-toggle" onclick="app.toggleSection('friends')">▼</button>
+                </div>
+                <div id="friends-section" class="section-content">
+                    <div id="friends-container">
+                        <div id="empty-friends" class="empty-state-small">
+                            <p>아직 친구가 없습니다</p>
+                        </div>
+                        <div id="friends-list" class="friends-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 대시보드 화면 (기존) -->
+    <div id="dashboard-screen" class="screen">
+        <div class="dashboard-header">
+            <h2>내 팀</h2>
+            <div class="user-info">
+                <div class="avatar" id="user-avatar"></div>
+                <div class="user-details">
+                    <div id="user-name"></div>
+                    <div id="user-info"></div>
+                </div>
+            </div>
+        </div>
+        <div class="dashboard-content">
+            <div id="teams-container">
+                <div id="empty-teams" class="empty-state">
+                    <div class="empty-icon">👥</div>
+                    <p>아직 팀이 없습니다</p>
+                    <p class="empty-subtitle">새 팀을 만들어보세요!</p>
+                </div>
+                <div id="teams-list" class="teams-list"></div>
+            </div>
+        </div>
+        <button id="create-team-btn" class="fab">
+            <span>+</span>
+            <span>새 팀 만들기</span>
+        </button>
+    </div>
+
+    <!-- 팀 생성 화면 -->
+    <div id="create-team-screen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" onclick="app.showDashboard()">←</button>
+            <h2>새 팀 만들기</h2>
+        </div>
+        <div class="screen-content">
+            <div class="form-card">
+                <form id="create-team-form">
+                    <div class="form-group">
+                        <label for="team-name">팀 이름</label>
+                        <input type="text" id="team-name" name="team-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>팀 아이콘/사진</label>
+                        <div class="team-icon-selector">
+                            <div class="icon-preview" id="team-icon-preview">👥</div>
+                            <div class="icon-options">
+                                <button type="button" class="icon-option-btn" onclick="app.selectTeamIcon('👥')">👥</button>
+                                <button type="button" class="icon-option-btn" onclick="app.selectTeamIcon('📚')">📚</button>
+                                <button type="button" class="icon-option-btn" onclick="app.selectTeamIcon('💻')">💻</button>
+                                <button type="button" class="icon-option-btn" onclick="app.selectTeamIcon('🎨')">🎨</button>
+                                <button type="button" class="icon-option-btn" onclick="app.selectTeamIcon('⚽')">⚽</button>
+                                <button type="button" class="icon-option-btn" onclick="app.selectTeamIcon('🎵')">🎵</button>
+                            </div>
+                            <input type="file" id="team-image-input" accept="image/*" style="display: none;" onchange="app.handleTeamImageUpload(event)">
+                            <button type="button" class="btn btn-secondary" onclick="document.getElementById('team-image-input').click()">사진 업로드</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="team-purpose">목적</label>
+                        <select id="team-purpose" name="team-purpose">
+                            <option value="study">공부</option>
+                            <option value="hobby">취미생활</option>
+                            <option value="project">프로젝트</option>
+                            <option value="other">기타</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="team-group">그룹 (선택사항)</label>
+                        <select id="team-group" name="team-group">
+                            <option value="">그룹 없음</option>
+                        </select>
+                        <button type="button" class="btn btn-secondary btn-small" onclick="app.showCreateGroupModal()">새 그룹 만들기</button>
+                    </div>
+                    <div class="form-group">
+                        <label>친구 초대</label>
+                        <div id="friend-invite-list" class="friend-invite-list"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>템플릿 선택</label>
+                        <div class="template-options">
+                            <div class="template-option" data-template="ai">
+                                <div class="template-emoji">🤖</div>
+                                <div class="template-label">AI 기반 틀</div>
+                            </div>
+                            <div class="template-option active" data-template="blank">
+                                <div class="template-emoji">📄</div>
+                                <div class="template-label">빈 문서</div>
+                            </div>
+                            <div class="template-option" data-template="study">
+                                <div class="template-emoji">📚</div>
+                                <div class="template-label">시험 공부</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">만들기</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 커뮤니티 화면 -->
+    <div id="community-screen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" onclick="app.showHome()">←</button>
+            <h2>커뮤니티</h2>
+        </div>
+        <div class="screen-content">
+            <div class="community-tabs">
+                <button class="community-tab active" onclick="app.switchCommunityTab('all')">전체</button>
+                <button class="community-tab" onclick="app.switchCommunityTab('study')">공부</button>
+                <button class="community-tab" onclick="app.switchCommunityTab('hobby')">취미</button>
+                <button class="community-tab" onclick="app.switchCommunityTab('project')">프로젝트</button>
+            </div>
+            <div id="community-posts" class="community-posts"></div>
+            <button class="fab" onclick="app.showCreatePostModal()">
+                <span>✏️</span>
+                <span>글쓰기</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 친구 화면 -->
+    <div id="friends-screen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" onclick="app.showHome()">←</button>
+            <h2>친구</h2>
+            <button class="icon-btn-header" onclick="app.showAddFriendModal()">+</button>
+        </div>
+        <div class="screen-content">
+            <div id="friends-full-list" class="friends-full-list"></div>
+        </div>
+    </div>
+
+    <!-- 친구 채팅 화면 -->
+    <div id="friend-chat-screen" class="screen">
+        <div class="screen-header">
+            <button class="back-btn" onclick="app.showFriendsScreen()">←</button>
+            <h2 id="friend-chat-name"></h2>
+        </div>
+        <div class="chat-screen-body">
+            <div id="friend-chat-messages" class="messages-list"></div>
+            <div class="message-input">
+                <input type="text" id="friend-chat-input" placeholder="메시지를 입력하세요...">
+                <button onclick="app.sendFriendMessage()">전송</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 문서 편집 화면 -->
+    <div id="document-screen" class="screen">
+        <div class="document-header">
+            <button class="back-btn" onclick="app.showDashboard()">←</button>
+            <h2 id="document-team-name"></h2>
+            <div class="document-actions">
+                <button class="icon-btn" id="chat-btn" onclick="app.toggleSidebar(0)" title="채팅">
+                    💬
+                </button>
+                <button class="icon-btn" id="ai-btn" onclick="app.toggleSidebar(1)" title="AI 도우미">
+                    🤖
+                </button>
+                <button class="icon-btn" onclick="app.insertTable()" title="표 삽입">
+                    📊
+                </button>
+                <button class="icon-btn" onclick="app.insertSubDocument()" title="하위 문서">
+                    📁
+                </button>
+            </div>
+        </div>
+        <div class="document-body">
+            <div class="document-editor" id="document-editor">
+                <div id="document-content"></div>
+            </div>
+            <div id="sidebar" class="sidebar">
+                <div class="sidebar-tabs">
+                    <button class="sidebar-tab active" onclick="app.switchSidebarTab(0)">💬 채팅</button>
+                    <button class="sidebar-tab" onclick="app.switchSidebarTab(1)">🤖 AI</button>
+                    <button class="sidebar-tab" onclick="app.switchSidebarTab(2)">👥 팀원</button>
+                </div>
+                <div class="sidebar-content">
+                    <!-- 채팅 탭 -->
+                    <div id="chat-tab" class="sidebar-tab-content active">
+                        <div id="chat-messages" class="messages-list"></div>
+                        <div class="message-input">
+                            <input type="text" id="chat-input" placeholder="메시지를 입력하세요...">
+                            <button onclick="app.sendChatMessage()">전송</button>
+                        </div>
+                    </div>
+                    <!-- AI 탭 -->
+                    <div id="ai-tab" class="sidebar-tab-content">
+                        <div id="ai-messages" class="messages-list"></div>
+                        <div class="ai-input">
+                            <textarea id="ai-input" placeholder="AI에게 질문하세요..." rows="3"></textarea>
+                            <button id="ai-submit-btn" onclick="app.askAI()">질문하기</button>
+                        </div>
+                    </div>
+                    <!-- 팀원 탭 -->
+                    <div id="members-tab" class="sidebar-tab-content">
+                        <div id="members-list" class="members-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 하단 네비게이션 바 -->
+    <div id="bottom-nav" class="bottom-nav" style="display: none;">
+        <button class="nav-item active" onclick="app.showHome()">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">홈</span>
+        </button>
+        <button class="nav-item" onclick="app.showCreateTeamScreen()">
+            <span class="nav-icon">➕</span>
+            <span class="nav-label">팀 만들기</span>
+        </button>
+        <button class="nav-item" onclick="app.showCommunity()">
+            <span class="nav-icon">📋</span>
+            <span class="nav-label">게시판</span>
+        </button>
+        <button class="nav-item" onclick="app.showFriendsScreen()">
+            <span class="nav-icon">💬</span>
+            <span class="nav-label">채팅</span>
+        </button>
+    </div>
+
+    <!-- 모달들 -->
+    <div id="modal-overlay" class="modal-overlay" onclick="app.closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="models.js"></script>
+    <script src="services.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
-
